@@ -191,7 +191,7 @@ NativeWindow {
                 mipmap: true
                 scale: 1 + emblem.breath * 0.04
                 Accessible.role: Accessible.Graphic
-                Accessible.name: qsTr("NectarLink")
+                Accessible.name: "OpenCall"
             }
             SadBee {
                 anchors.centerIn: parent
@@ -226,7 +226,7 @@ NativeWindow {
                        : window.action === "update" ? qsTr("Updating NectarLink")
                        : qsTr("Installing NectarLink"))
                     : window.removing ? qsTr("Uninstall NectarLink?")
-                    : "NectarLink"
+                    : "OpenCall"
             }
             Item { width: 1; height: 10 }
             Text {

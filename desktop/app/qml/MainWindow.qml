@@ -248,7 +248,7 @@ NativeWindow {
 
     width: normalWidth
     height: normalHeight
-    title: "NectarLink"
+    title: "OpenCall"
 
     function screenKey(s) {
         if (!s) return ""
@@ -923,6 +923,7 @@ NativeWindow {
                 onClicked: window.page = "home"
             }
             NavItem {
+                visible: false // OpenCall shows Home, Calls and Settings
                 compact: navColumn.compactItems
                 iconPath: Icons.bell
                 text: qsTr("Notifications", "Side rail label; keep it short")
@@ -936,6 +937,7 @@ NativeWindow {
                 onClicked: window.page = "notifications"
             }
             NavItem {
+                visible: false // OpenCall shows Home, Calls and Settings
                 compact: navColumn.compactItems
                 iconPath: Icons.messages
                 text: qsTr("Messages")
@@ -962,6 +964,7 @@ NativeWindow {
                 onClicked: window.page = "calls"
             }
             NavItem {
+                visible: false // OpenCall shows Home, Calls and Settings
                 compact: navColumn.compactItems
                 iconPath: Icons.photo
                 text: qsTr("Photos")
@@ -974,6 +977,7 @@ NativeWindow {
                 onClicked: window.page = "photos"
             }
             NavItem {
+                visible: false // OpenCall shows Home, Calls and Settings
                 compact: navColumn.compactItems
                 iconPath: Icons.apps
                 text: qsTr("Apps")
@@ -986,6 +990,7 @@ NativeWindow {
                 onClicked: window.page = "apps"
             }
             NavItem {
+                visible: false // OpenCall shows Home, Calls and Settings
                 compact: navColumn.compactItems
                 iconPath: Icons.deck
                 text: qsTr("Deck")
@@ -998,6 +1003,7 @@ NativeWindow {
                 onClicked: window.page = "deck"
             }
             NavItem {
+                visible: false // OpenCall shows Home, Calls and Settings
                 compact: navColumn.compactItems
                 iconPath: Icons.book
                 text: qsTr("Guide")

@@ -4,7 +4,7 @@
     <string name="app_quit_confirm_title">Quitter NectarLink ?</string>
     <string name="app_quit_confirm_text">Vos PC ne recevront plus d\'appels, de messages ni de notifications de ce téléphone tant que vous ne rouvrirez pas NectarLink.</string>
     <string name="app_quit_confirm_action">Quitter</string>
-    <string name="app_name">NectarLink</string>
+    <string name="app_name">OpenCall</string>
     <string name="pair_title">Associer à votre PC</string>
     <string name="pair_show_title">Associer un téléphone ou une tablette</string>
     <string name="pair_show_hint">Sur votre autre téléphone ou tablette, ouvrez NectarLink, touchez Associer et scannez ce code.</string>

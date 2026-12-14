@@ -5,7 +5,7 @@
     <string name="app_quit_confirm_title">NectarLink를 종료할까요?</string>
     <string name="app_quit_confirm_text">NectarLink를 다시 열 때까지 PC에서 이 휴대폰의 전화, 메시지, 알림을 받을 수 없습니다.</string>
     <string name="app_quit_confirm_action">종료</string>
-    <string name="app_name">NectarLink</string>
+    <string name="app_name">OpenCall</string>
 
     <!-- Pairing -->
     <string name="pair_title">PC와 페어링</string>

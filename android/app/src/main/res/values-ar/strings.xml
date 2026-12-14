@@ -4,7 +4,7 @@
     <string name="app_quit_confirm_title">هل تريد إنهاء NectarLink؟</string>
     <string name="app_quit_confirm_text">لن تتلقى أجهزة الكمبيوتر لديك مكالمات أو رسائل أو إشعارات من هذا الهاتف حتى تقوم بفتح NectarLink مرة أخرى.</string>
     <string name="app_quit_confirm_action">إنهاء</string>
-    <string name="app_name">NectarLink</string>
+    <string name="app_name">OpenCall</string>
     <string name="pair_title">الإقران مع الكمبيوتر</string>
     <string name="pair_show_title">إقران هاتف أو جهاز لوحي</string>
     <string name="pair_show_hint">افتح NectarLink على هاتفك أو جهازك اللوحي الآخر، وانقر على \"إقران\"، ثم امسح هذا الرمز.</string>

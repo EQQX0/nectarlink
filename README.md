@@ -1,3 +1,5 @@
+> **OpenCall** is a smaller, calls-first copy of [NectarLink](https://github.com/thtbee/nectarlink) (GPL-3.0). It can also share one PC app's sound into a voice chat.
+
 <div align="center">
 
 <img src="assets/brand/icon.svg" alt="" width="96" height="96">

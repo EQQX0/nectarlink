@@ -5,7 +5,7 @@
     <string name="app_quit_confirm_title">Quit NectarLink?</string>
     <string name="app_quit_confirm_text">Your PCs won\'t get calls, messages or notifications from this phone until you open NectarLink again.</string>
     <string name="app_quit_confirm_action">Quit</string>
-    <string name="app_name">NectarLink</string>
+    <string name="app_name">OpenCall</string>
 
     <!-- Pairing -->
     <string name="pair_title">Pair with your PC</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
-    <string name="app_name">NectarLink</string>
+    <string name="app_name">OpenCall</string>
     <string name="pair_title">与电脑配对</string>
     <string name="pair_show_title">配对手机或平板</string>
     <string name="pair_show_hint">在你的另一部手机或平板上打开 NectarLink，轻触“配对”，然后扫描此代码。</string>

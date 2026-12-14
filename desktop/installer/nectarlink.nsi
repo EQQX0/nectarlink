@@ -49,7 +49,7 @@ SetCompressorDictSize 32
 ; APP names the install folder and registry keys; DISPLAY is the name people
 ; see.
 !define APP "Nectarlink"
-!define DISPLAY "NectarLink"
+!define DISPLAY "OpenCall"
 !define EXE "nectarlink-desktop.exe"
 !define SETUP_EXE "Nectarlink Setup.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
