@@ -45,6 +45,14 @@ pub mod qobject {
         /// The name of the picked voice chat on this PC, or empty.
         #[qproperty(QString, voice_chat, cxx_name = "voiceChat")]
         #[qproperty(bool, voice_chat_starting, cxx_name = "voiceChatStarting")]
+        /// Whether this PC can share an app's sound into a voice chat.
+        #[qproperty(bool, can_share, cxx_name = "canShare")]
+        /// Apps playing sound, to share one (JSON `[{ id, name }]`).
+        #[qproperty(QString, share_apps, cxx_name = "shareApps")]
+        /// The name of the app being shared, or empty.
+        #[qproperty(QString, share_name, cxx_name = "shareName")]
+        /// The shared app's volume, in percent.
+        #[qproperty(i32, share_volume, cxx_name = "shareVolume")]
         /// The app the call is in (WhatsApp...), empty for a phone call (#434).
         #[qproperty(QString, app)]
         /// When it was answered (Unix ms), or 0 when the phone didn't say.
@@ -170,6 +178,20 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "stopVoiceChat"]
         fn stop_voice_chat(self: Pin<&mut PhoneCall>);
+        /// Lists the apps playing sound (into `shareApps`).
+        #[qinvokable]
+        #[cxx_name = "findShareApps"]
+        fn find_share_apps(self: Pin<&mut PhoneCall>);
+        /// Shares the listed app with this `id` into the voice chat.
+        #[qinvokable]
+        #[cxx_name = "shareApp"]
+        fn share_app(self: Pin<&mut PhoneCall>, id: i32);
+        #[qinvokable]
+        #[cxx_name = "stopSharing"]
+        fn stop_sharing(self: Pin<&mut PhoneCall>);
+        #[qinvokable]
+        #[cxx_name = "changeShareVolume"]
+        fn change_share_volume(self: Pin<&mut PhoneCall>, percent: i32);
         /// Moves the call's sound to this PC (true) or back to the phone.
         #[qinvokable]
         #[cxx_name = "moveCallAudio"]
@@ -221,6 +243,10 @@ pub struct PhoneCallRust {
     voice_chats: QString,
     voice_chat: QString,
     voice_chat_starting: bool,
+    can_share: bool,
+    share_apps: QString,
+    share_name: QString,
+    share_volume: i32,
     since: f64,
     can_end: bool,
     controls: bool,
@@ -261,6 +287,8 @@ impl cxx_qt::Initialize for qobject::PhoneCall {
         self.as_mut().set_contacts(QString::from("[]"));
         self.as_mut().set_voice_chat_status(QString::from("off"));
         self.as_mut().set_voice_chats(QString::from("[]"));
+        self.as_mut().set_can_share(crate::share_audio::supported());
+        self.as_mut().set_share_apps(QString::from("[]"));
         self.as_mut().set_sims(QString::from("[]"));
         self.as_mut().set_call_mics(QString::from("[]"));
         self.as_mut().set_call_audio_test(QString::from("{}"));
@@ -397,6 +425,9 @@ impl qobject::PhoneCall {
         let picked = preferred_device.and_then(crate::call_audio::chat_here);
         self.as_mut().set_voice_chat_starting(picked.as_ref().is_some_and(|(_, starting)| *starting));
         self.as_mut().set_voice_chat(QString::from(&picked.map(|(name, _)| name).unwrap_or_default()));
+        let shared = crate::share_audio::shared().unwrap_or_default();
+        self.as_mut().set_share_name(QString::from(&shared));
+        self.as_mut().set_share_volume(crate::share_audio::volume() as i32);
 
         let view = calls::view();
         if self.rust().last_view.as_ref() != Some(&view) {
@@ -530,6 +561,35 @@ impl qobject::PhoneCall {
             crate::call_audio::stop(device);
         }
         self.as_mut().refresh_state();
+    }
+
+    pub fn find_share_apps(mut self: Pin<&mut Self>) {
+        let apps = serde_json::to_string(&crate::share_audio::apps()).unwrap_or_else(|_| "[]".into());
+        self.as_mut().set_share_apps(QString::from(&apps));
+    }
+
+    pub fn share_app(mut self: Pin<&mut Self>, id: i32) {
+        let listed = crate::share_audio::apps().into_iter().find(|a| a.id as i32 == id);
+        let started = match listed {
+            Some(app) => crate::share_audio::start(app),
+            None => Err("it isn't playing sound any more".into()),
+        };
+        if let Err(e) = started {
+            tracing::warn!(error = %e, "can't share the app's sound");
+            super::app::show_message(crate::i18n::tr!("Calls", "Couldn't share that app's sound."));
+        }
+        self.as_mut().set_share_apps(QString::from("[]"));
+        self.as_mut().refresh_state();
+    }
+
+    pub fn stop_sharing(mut self: Pin<&mut Self>) {
+        crate::share_audio::stop();
+        self.as_mut().refresh_state();
+    }
+
+    pub fn change_share_volume(mut self: Pin<&mut Self>, percent: i32) {
+        crate::share_audio::set_volume(percent.max(0) as u32);
+        self.as_mut().set_share_volume(crate::share_audio::volume() as i32);
     }
 
     pub fn move_call_audio(&self, here: bool) {

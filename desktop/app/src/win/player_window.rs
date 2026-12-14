@@ -349,7 +349,7 @@ fn read_process(pid: u32, package: bool) -> Option<Process> {
 
 /// # Safety
 /// `handle` is an open process handle with query rights.
-unsafe fn image_path(handle: HANDLE) -> Option<String> {
+pub(super) unsafe fn image_path(handle: HANDLE) -> Option<String> {
     let mut buffer = [0u16; 1024];
     let mut len = buffer.len() as u32;
     // SAFETY: the buffer's length is passed and bounds what's written.

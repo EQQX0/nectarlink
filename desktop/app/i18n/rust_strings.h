@@ -103,6 +103,7 @@ static const char *const nectarlink_rust_strings[] = {
     QT_TRANSLATE_NOOP("Calls", "Answer"), // desktop/app/src/calls.rs
     QT_TRANSLATE_NOOP("Calls", "Calling %1"), // desktop/app/src/calls.rs
     QT_TRANSLATE_NOOP("Calls", "Calls are turned off for this phone."), // desktop/app/src/calls.rs
+    QT_TRANSLATE_NOOP("Calls", "Couldn't share that app's sound."), // desktop/app/src/bridge/calls.rs
     QT_TRANSLATE_NOOP("Calls", "Decline"), // desktop/app/src/calls.rs
     QT_TRANSLATE_NOOP("Calls", "Earpiece"), // desktop/app/src/calls.rs
     QT_TRANSLATE_NOOP("Calls", "End"), // desktop/app/src/calls.rs

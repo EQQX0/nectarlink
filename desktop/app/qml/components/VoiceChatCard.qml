@@ -58,6 +58,77 @@ Card {
             }
         }
 
+        // One app's sound, shared into the chat while it's here.
+        Column {
+            id: sharing
+            width: parent.width
+            spacing: 10
+            visible: card.here && !PhoneCall.voiceChatStarting && PhoneCall.canShare
+
+            readonly property var apps: { try { return JSON.parse(PhoneCall.shareApps) } catch (e) { return [] } }
+            readonly property bool on: PhoneCall.shareName.length > 0
+            // Whether the list was asked for, to say when nothing plays.
+            property bool looked: false
+
+            Txt {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                role: "bodySmall"
+                muted: true
+                text: sharing.on ? qsTr("Sharing %1. Your friends hear it with your voice.").arg(PhoneCall.shareName)
+                    : sharing.looked && sharing.apps.length === 0 ? qsTr("No app is playing sound. Play something first.")
+                    : qsTr("Play an app's sound to your friends.")
+            }
+
+            ValueSlider {
+                width: parent.width
+                visible: sharing.on
+                label: qsTr("Shared sound volume")
+                value: PhoneCall.shareVolume
+                valueText: qsTr("%1%").arg(value)
+                onMoved: (v) => PhoneCall.changeShareVolume(v)
+            }
+
+            Repeater {
+                model: sharing.on ? [] : sharing.apps
+                delegate: Item {
+                    id: app
+                    required property var modelData
+                    width: parent.width
+                    height: share.height
+                    Txt {
+                        anchors.left: parent.left
+                        anchors.right: share.left
+                        anchors.rightMargin: 12
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: app.modelData.name
+                        elide: Text.ElideRight
+                    }
+                    Button {
+                        id: share
+                        anchors.right: parent.right
+                        size: "sm"
+                        variant: "tonal"
+                        text: qsTr("Share")
+                        onClicked: PhoneCall.shareApp(app.modelData.id)
+                    }
+                }
+            }
+
+            Button {
+                size: "sm"
+                variant: "tonal"
+                text: sharing.on ? qsTr("Stop sharing") : qsTr("Share an app's sound")
+                onClicked: {
+                    sharing.looked = !sharing.on
+                    if (sharing.on)
+                        PhoneCall.stopSharing()
+                    else
+                        PhoneCall.findShareApps()
+                }
+            }
+        }
+
         Button {
             size: "sm"
             variant: "tonal"

@@ -1170,7 +1170,7 @@ fn uwp_child_pid(frame: HWND, frame_pid: u32) -> Option<u32> {
     search.found
 }
 
-fn exe_version_string(path: &str) -> Option<String> {
+pub(super) fn exe_version_string(path: &str) -> Option<String> {
     let wide = HSTRING::from(path);
     let mut handle = 0u32;
     // SAFETY: GetFileVersionInfoSizeW reads a NUL-terminated path and writes `handle`.

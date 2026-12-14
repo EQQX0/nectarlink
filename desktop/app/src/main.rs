@@ -111,6 +111,7 @@ mod section_status;
 mod send_to;
 mod settings;
 mod setup;
+mod share_audio;
 mod startup;
 mod state;
 mod storage;

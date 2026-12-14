@@ -217,7 +217,7 @@ fn start_on(device: &IMMDevice, rate: u32) -> Result<(IAudioClient, IAudioCaptur
 }
 
 /// Hands on every packet the microphone has ready.
-fn drain(capture: &IAudioCaptureClient, on_pcm: &mut impl FnMut(Vec<u8>)) {
+pub(super) fn drain(capture: &IAudioCaptureClient, on_pcm: &mut impl FnMut(Vec<u8>)) {
     // SAFETY: each buffer is read before it's released, in the format `open` set (2 bytes a frame).
     unsafe {
         while capture.GetNextPacketSize().is_ok_and(|n| n > 0) {

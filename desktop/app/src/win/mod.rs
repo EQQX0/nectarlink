@@ -4,6 +4,7 @@
 //! (`cpp/native_window.cpp`) because it hooks Qt's native event handling.
 
 pub mod admin_folder;
+pub mod app_audio;
 pub mod audio;
 pub mod audio_in;
 pub mod audio_out;

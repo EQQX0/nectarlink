@@ -326,7 +326,9 @@ fn recorder(
     uplink: &Arc<nectarlink_core::MirrorStream>,
 ) -> Result<crate::platform::audio_in::Recorder, MicError> {
     let stream = uplink.clone();
-    recorder_with(move |time_us, pcm| {
+    recorder_with(move |time_us, mut pcm| {
+        // An app's sound shared into the chat goes with the voice.
+        crate::share_audio::mix_into(&mut pcm);
         stream.send(nectarlink_core::PacketKind::Frame, time_us, pcm);
     })
 }
@@ -468,6 +470,7 @@ pub fn end(device: DeviceId) -> bool {
         let recorder = ();
         (recorder, s.uplink.take())
     };
+    crate::share_audio::stop();
     if let Some(uplink) = uplink {
         uplink.close();
     }
